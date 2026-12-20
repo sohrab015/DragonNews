@@ -5,6 +5,8 @@ import CategoryNews from "../Page/CategoryNews";
 import Login from "../Page/Login";
 import Reg from "../Page/Reg";
 import AuthLayout from "../Layout/AuthLayout";
+import NewsDetails from "../Page/NewsDetails";
+import PrivateRoute from "../Provider/PrivateRoute";
 
 const router = createBrowserRouter([
     {
@@ -37,8 +39,9 @@ const router = createBrowserRouter([
         ]
     },
     {
-        path: '/news',
-        element: <h1>hello news</h1>
+        path: '/news-details/:id',
+        element: <PrivateRoute><NewsDetails></NewsDetails></PrivateRoute> ,
+        loader: () => fetch("../../public/news.json")
     },
     {
         path: '/*',
