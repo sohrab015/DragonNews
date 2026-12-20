@@ -22,7 +22,7 @@ const Home = () => {
             </header>
 
             <main className='w-11/12 mx-auto gap-3 grid grid-cols-12'>
-                <aside className='col-span-3'>
+                <aside className='col-span-3 sticky top-2 h-fit'>
                     <LeftAside></LeftAside>
                 </aside>
 
@@ -30,7 +30,7 @@ const Home = () => {
                     <Outlet></Outlet>
                 </section>
 
-                <aside className='col-span-3'>
+                <aside className='col-span-3 sticky top-2 h-fit'>
                     <RightAside></RightAside>
                 </aside>
             </main>
