@@ -3,6 +3,8 @@ import { Outlet } from 'react-router';
 import Header from '../component/Header/Header';
 import LatestNews from '../component/LatestNews/LatestNews';
 import NavBar from '../component/NavBar/NavBar';
+import LeftAside from '../component/HomeLayout/LeftAside';
+import RightAside from '../component/HomeLayout/RightAside';
 
 const Home = () => {
     return (
@@ -19,18 +21,18 @@ const Home = () => {
                 </nav>
             </header>
 
-            <main>
-                <section className="leftNav">
+            <main className='w-11/12 mx-auto gap-3 grid grid-cols-12'>
+                <aside className='col-span-3'>
+                    <LeftAside></LeftAside>
+                </aside>
 
-                </section>
-
-                <section className="main">
+                <section className="col-span-6">
                     <Outlet></Outlet>
                 </section>
 
-                <section className="rightNav">
-
-                </section>
+                <aside className='col-span-3'>
+                    <RightAside></RightAside>
+                </aside>
             </main>
         </div>
     );
