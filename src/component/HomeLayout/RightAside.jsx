@@ -5,7 +5,7 @@ import QZone from '../QZone/QZone';
 
 const RightAside = () => {
     return (
-        <div>
+        <div className='space-y-5'>
             <SocialLogin></SocialLogin>
             <FindUs></FindUs>
             <QZone></QZone>

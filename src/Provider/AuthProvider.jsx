@@ -1,8 +1,7 @@
-import React, { createContext, useEffect, useState } from 'react';
-import { createUserWithEmailAndPassword, getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from "firebase/auth";
+import React, { useEffect, useState } from 'react';
+import { createUserWithEmailAndPassword, getAuth, GithubAuthProvider, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import app from '../component/SocialLogin/firebase.init';
-
-export const AuthContext = createContext();
+import { AuthContext } from './AuthContext';
 
 const auth = getAuth(app)
 
@@ -18,6 +17,14 @@ const AuthProvider = ({ children }) => {
     const logIn = (email, pass) => {
         return signInWithEmailAndPassword(auth, email, pass)
     } 
+
+    const googleLogIn = () => {
+        return signInWithPopup(auth, new GoogleAuthProvider())
+    }
+
+    const githubLogIn = () => {
+        return signInWithPopup(auth, new GithubAuthProvider())
+    }
 
     const updateUser = (updatedData) => {
         return updateProfile(auth.currentUser, updatedData)
@@ -43,11 +50,11 @@ const AuthProvider = ({ children }) => {
         loading,
         createUser,
         logIn,
+        googleLogIn,
+        githubLogIn,
         logOut,
         updateUser,
     }
-
-    console.log(user)
 
     return <AuthContext value={authData}>{children}</AuthContext>;
 };

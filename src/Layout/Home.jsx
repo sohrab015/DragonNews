@@ -8,29 +8,28 @@ import RightAside from '../component/HomeLayout/RightAside';
 
 const Home = () => {
     return (
-        <div>
+        <div className='min-h-screen bg-base-200/40'>
             <header>
                 <Header></Header>
-
-                <section className='w-11/12 mx-auto my-3'>
+                <section className='mx-auto my-3 w-[94%] max-w-[1440px]'>
                     <LatestNews></LatestNews>
                 </section>
                 
-                <nav className='w-11/12 mx-auto my-3'>
+                <nav className='mx-auto my-3 w-[94%] max-w-[1440px]'>
                     <NavBar></NavBar>
                 </nav>
             </header>
 
-            <main className='w-11/12 mx-auto gap-3 grid grid-cols-12'>
-                <aside className='col-span-3 sticky top-2 h-fit'>
+            <main className='mx-auto grid w-[94%] max-w-[1440px] grid-cols-12 gap-5 pb-10 lg:gap-6'>
+                <aside className='hidden h-fit lg:col-span-3 lg:block lg:sticky lg:top-4'>
                     <LeftAside></LeftAside>
                 </aside>
 
-                <section className="col-span-6">
+                <section className="col-span-12 lg:col-span-9 xl:col-span-6">
                     <Outlet></Outlet>
                 </section>
 
-                <aside className='col-span-3 sticky top-2 h-fit'>
+                <aside className='hidden h-fit xl:col-span-3 xl:block xl:sticky xl:top-4'>
                     <RightAside></RightAside>
                 </aside>
             </main>

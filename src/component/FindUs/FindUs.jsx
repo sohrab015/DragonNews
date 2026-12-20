@@ -3,16 +3,16 @@ import { FaFacebook, FaGithub, FaGoogle, FaInstagram, FaTwitter } from 'react-ic
 
 const FindUs = () => {
     return (
-        <div>
-            <h2 className='font-bold mb-5'>Find Us On:</h2>
+        <div className='mb-5 rounded-xl border border-base-300 bg-base-100 p-4 shadow-sm'>
+            <h2 className='mb-4 font-bold text-primary'>Find Us On</h2>
 
             <div>
                 <div className="join join-vertical w-full">
-                    <button className="btn bg-base-200 join-item"><FaGoogle></FaGoogle> Google</button>
-                    <button className="btn bg-base-200 join-item"><FaGithub></FaGithub> GitHub</button>
-                    <button className="btn bg-base-200 join-item"><FaFacebook></FaFacebook> FaceBook</button>
-                    <button className="btn bg-base-200 join-item"><FaInstagram></FaInstagram> Instagram</button>
-                    <button className="btn bg-base-200 join-item"><FaTwitter></FaTwitter> Twitter</button>
+                    <a href="https://www.google.com" target="_blank" rel="noreferrer" className="btn bg-base-200 join-item"><FaGoogle /> Google</a>
+                    <a href="https://github.com" target="_blank" rel="noreferrer" className="btn bg-base-200 join-item"><FaGithub /> GitHub</a>
+                    <a href="https://facebook.com" target="_blank" rel="noreferrer" className="btn bg-base-200 join-item"><FaFacebook /> Facebook</a>
+                    <a href="https://instagram.com" target="_blank" rel="noreferrer" className="btn bg-base-200 join-item"><FaInstagram /> Instagram</a>
+                    <a href="https://twitter.com" target="_blank" rel="noreferrer" className="btn bg-base-200 join-item"><FaTwitter /> Twitter</a>
                 </div>
             </div>
         </div>

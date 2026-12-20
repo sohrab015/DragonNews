@@ -20,7 +20,7 @@ const router = createBrowserRouter([
             {
                 path: '/category/:id',
                 Component: CategoryNews,
-                loader: () => fetch('../../public/news.json')
+                loader: () => fetch('/news.json')
             },
         ]
     },
@@ -41,11 +41,17 @@ const router = createBrowserRouter([
     {
         path: '/news-details/:id',
         element: <PrivateRoute><NewsDetails></NewsDetails></PrivateRoute> ,
-        loader: () => fetch("../../public/news.json")
+        loader: () => fetch("/news.json")
     },
     {
         path: '/*',
-        element: <h1>error detected</h1>
+        element: <main className="flex min-h-screen items-center justify-center px-6 text-center">
+            <div>
+                <p className="text-7xl font-bold text-secondary">404</p>
+                <h1 className="mt-3 text-2xl font-bold">Page not found</h1>
+                <a href="/" className="btn btn-primary mt-6 text-white">Back to home</a>
+            </div>
+        </main>
     },
 ])
 

@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import logo from '../../assets/logo.png';
 import { format } from 'date-fns';
 
 const Header = () => {
+    const [today] = useState(() => new Date());
     return (
-        <div className='flex justify-center flex-col items-center gap-3'>
-            <img className='w-100' src={logo} alt="" />
-            <p className='text-accent'>Journalism Without Fear or Favour</p>
-            <p className='text-semibold text-accent'>{format(new Date(), 'EEEE, MMMM dd, YYY')}</p>
+        <div className='flex flex-col items-center gap-2 px-4 py-6 text-center'>
+            <img className='w-[260px] sm:w-[320px]' src={logo} alt="Dragon News" />
+            <p className='text-sm font-medium text-accent sm:text-base'>Journalism Without Fear or Favour</p>
+            <p className='text-xs font-semibold text-accent sm:text-sm'>{format(today, 'EEEE, MMMM dd, yyyy')}</p>
         </div>
     );
 };

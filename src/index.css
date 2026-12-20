@@ -21,5 +21,32 @@
 }
 
 a.active {
-  @apply bg-base-200
+  @apply bg-base-200 text-secondary
+}
+
+.category-link {
+  @apply flex w-full items-center justify-between rounded-lg px-4 py-3 text-sm font-semibold text-accent transition;
+}
+
+.category-link:hover,
+.category-link.active {
+  @apply bg-secondary text-white;
+}
+
+.nav-link {
+  @apply rounded-lg text-sm font-semibold text-accent transition;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  @apply bg-base-200 text-secondary;
+}
+
+.news-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgb(64 63 63 / 10%);
 }

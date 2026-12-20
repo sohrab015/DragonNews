@@ -6,17 +6,17 @@ const Marquee = MarqueeModule.default || MarqueeModule;
 
 const LatestNews = () => {
     return (
-        <div className='flex items-center gap-5 bg-base-200 p-3'>
-            <p className='text-base-100 bg-secondary px-3 py-2'>Latest</p>
+        <div className='flex items-center rounded-lg border border-base-300 bg-base-100 p-2 shadow-sm'>
+            <p className='shrink-0 rounded-md bg-secondary px-3 py-2 text-sm font-bold text-white'>Latest</p>
             <Marquee className="flex gap-10" pauseOnHover={true} speed={60}>
                 <p className='font-semibold'>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat asperiores quibusdam dolorum qui quos laudantium neque a magnam molestias aspernatur.
+                    Bangladesh records strong export growth in the first quarter of 2025
                 </p>
                 <p className='font-semibold'>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat asperiores quibusdam dolorum qui quos laudantium neque a magnam molestias aspernatur.
+                    Central bank announces new measures to control inflation
                 </p>
                 <p className='font-semibold'>
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Quaerat asperiores quibusdam dolorum qui quos laudantium neque a magnam molestias aspernatur.
+                    Technology and sports highlights from around the country
                 </p>
             </Marquee>
         </div>

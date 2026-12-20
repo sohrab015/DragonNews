@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useLoaderData, useParams } from 'react-router';
 import NewsCard from '../component/NewsCard/NewsCard';
 
@@ -7,26 +7,23 @@ const CategoryNews = () => {
     const { id } = useParams()
     const data = useLoaderData()
 
-    const [categoryNews, setCategoryNews] = useState([])
-
-    useEffect(() => {
-        if (id == 0) {
-            setCategoryNews(data)
-            return
-        } else if (id == 1) {
-            const filteredDNews = data.filter(news => news.others.is_today_pick == true)
-            setCategoryNews(filteredDNews)
-        } else {
-            const filteredDNews = data.filter(news => news.category_id == id)
-            setCategoryNews(filteredDNews)
-        }
-    }, [data, id])
+    const categoryNews = id == 0
+        ? data
+        : id == 1
+            ? data.filter(news => news.others?.is_trending)
+            : data.filter(news => String(news.category_id) === String(id))
 
     return (
         <div>
-            <h1 className='font-bold text-center mb-5'>Total <span className='text-secondary'>{categoryNews.length}</span> News</h1>
+            <div className='mb-5 flex items-end justify-between'>
+                <div>
+                    <p className='text-sm font-semibold uppercase tracking-[0.2em] text-secondary'>Category</p>
+                    <h1 className='mt-1 text-2xl font-bold text-primary'>News Articles</h1>
+                </div>
+                <span className='text-sm text-accent'>{categoryNews.length} articles</span>
+            </div>
 
-            <div className='grid grid-cols-1 space-y-3'>
+            <div className='grid grid-cols-1 space-y-5'>
                 {
                     categoryNews.map(news => <NewsCard key={news.id} news={news}></NewsCard>)
                 }

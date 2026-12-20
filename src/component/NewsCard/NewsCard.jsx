@@ -12,8 +12,7 @@ const NewsCard = ({ news }) => {
     const stars = Array.from({ length: 5 }, (_, index) => index < news.rating.number);
 
     return (
-        <Link to={`/news-details/${news.id}`} className='block'>
-            <article className='overflow-hidden rounded-sm border border-base-300 bg-base-100 shadow-sm cursor-pointer'>
+        <article className='news-card overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm'>
                 <header className='flex items-center justify-between px-5 py-4'>
                     <div className='flex items-center gap-3'>
                         <img
@@ -57,7 +56,11 @@ const NewsCard = ({ news }) => {
                         )}
                     </div>
 
-                    <h2 className='text-xl font-bold leading-7 text-primary'>{news.title}</h2>
+                    <Link to={`/news-details/${news.id}`} className='group'>
+                        <h2 className='text-xl font-bold leading-7 text-primary transition group-hover:text-secondary'>
+                            {news.title}
+                        </h2>
+                    </Link>
                 </div>
 
                 <figure className='mt-5 px-5'>
@@ -69,9 +72,12 @@ const NewsCard = ({ news }) => {
                 </figure>
 
                 <div className='px-5 py-5'>
-                    <p className='text-sm leading-6 text-accent'>
+                    <p className='line-clamp-3 text-sm leading-6 text-accent'>
                         {news.details}
                     </p>
+                    <Link to={`/news-details/${news.id}`} className='link link-secondary mt-3 inline-block text-sm font-semibold'>
+                        Read full story
+                    </Link>
 
                     <div className='mt-4 flex flex-wrap gap-2'>
                         {news.tags.map((tag) => (
@@ -120,7 +126,6 @@ const NewsCard = ({ news }) => {
                     </div>
                 </div>
             </article>
-        </Link>
     );
 };
 

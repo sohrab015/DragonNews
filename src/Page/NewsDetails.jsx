@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Header from '../component/Header/Header';
 import RightAside from '../component/HomeLayout/RightAside';
 import NewsDetailsCard from '../component/NewsDetails/NewsDetailsCard';
@@ -9,12 +9,7 @@ const NewsDetails = () => {
     const data = useLoaderData()
     const {id} = useParams()
 
-    const [news, setNews] = useState({})
-
-    useEffect(() => {
-        const newsDetails = data.find(singleNews => singleNews.id == id)
-        setNews(newsDetails)
-    }, [data, id])
+    const news = data.find(singleNews => String(singleNews.id) === String(id))
 
     return (
         <div>
@@ -22,16 +17,21 @@ const NewsDetails = () => {
                 <Header></Header>
             </header>
 
-            <main className='w-11/12 mx-auto grid grid-cols-12 gap-3'>
+            <main className='mx-auto grid w-[94%] max-w-[1440px] grid-cols-12 gap-5 pb-10'>
 
-                <section className='col-span-9'>
+                <section className='col-span-12 xl:col-span-9'>
                     <h2 className='font-bold mb-5'>News Details</h2>
-
-                    <NewsDetailsCard news={news}></NewsDetailsCard>
+                    {news
+                        ? <NewsDetailsCard news={news}></NewsDetailsCard>
+                        : <div className='rounded-xl border border-base-300 bg-base-100 p-10 text-center'>
+                            <h1 className='text-2xl font-bold'>News not found</h1>
+                            <a href="/" className='btn btn-primary mt-5 text-white'>Back to home</a>
+                        </div>
+                    }
 
                 </section>
 
-                <aside className='col-span-3 sticky top-2 h-fit'>
+                <aside className='hidden h-fit xl:col-span-3 xl:block xl:sticky xl:top-4'>
                     <RightAside></RightAside>
                 </aside>
 
